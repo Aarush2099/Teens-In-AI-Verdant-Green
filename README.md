@@ -11,10 +11,9 @@
     *   [Prerequisites](#prerequisites)
     *   [Installation](#installation)
     *   [Running Locally](#running-locally)
-8.  [Project Structure](#project-structure)
-9.  [Contributing](#contributing)
-10. [License](#license)
-11. [Contact](#contact)
+8.  [Contributing](#contributing)
+9.  [License](#license)
+10. [Contact](#contact)
 
 ---
 
@@ -86,62 +85,52 @@ This section will guide you through setting up and running the project locally f
 ### Prerequisites
 Before you begin, ensure you have the following installed:
 *   Node.js (LTS version recommended)
-*   npm or yarn
+*   npm
 *   Git
 *   Python 3.x
-*   Docker (Optional, for specific backend services if containerized)
 
 ### Installation
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/carbon-sequestration-planner.git
-    cd carbon-sequestration-planner
+    git clone https://github.com/Aarush2099/Teens-In-AI-Verdant-Green.git
+    cd Teens-In-AI-Verdant-Green
     ```
 2.  **Frontend Setup:**
     ```bash
-    cd frontend # or whatever your frontend directory is named
-    npm install # or yarn install
+    cd frontend
+    npm install
     ```
 3.  **Backend Setup:**
     ```bash
-    cd backend # or whatever your backend directory is named
+    cd backend
     pip install -r requirements.txt
     ```
-4.  **Supabase Configuration:**
-    *   Create a new project on [Supabase](https://supabase.com).
-    *   Set up your database schema (tables for users, projects, microclimate data, etc.).
-    *   Retrieve your Supabase URL and `anon` key from your project settings.
-    *   Configure Row Level Security (RLS) as needed.
-5.  **Clerk Configuration:**
-    *   Create a new application on [Clerk](https://clerk.dev).
-    *   Obtain your Clerk Public API Key and Secret Key.
-    *   Configure webhooks for Supabase integration if necessary.
-6.  **Environment Variables:**
-    *   Create `.env` files in your `frontend` and `backend` directories based on provided `.env.example` files.
-    *   Populate them with your Clerk, Supabase, and any other API keys/configurations.
+4.  **Environment variables:**
+    Backend modules load a local `.env` file with `python-dotenv`. The checked-in code reads:
+    *   `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (`backend/src/ai_pipeline/plant_selection/recommender.py`)
+    *   `OPENWEATHERMAP_API_KEY` (`backend/src/ai_pipeline/data_processing/data_ingestion.py`)
+
+    This repository does not include a `.env.example`. Keep `.env` files local and do not commit them. The frontend in `frontend/` does not read environment variables.
 
 ### Running Locally
-1.  **Start Supabase (if self-hosting or using local setup):**
-    *   Follow Supabase documentation for local development setup if not using their cloud service.
-2.  **Start the Backend Server:**
-    ```bash
-    cd backend
-    python app.py # or whatever command starts your backend API
-    ```
-3.  **Start the Frontend Development Server:**
+1.  **Frontend development server:**
     ```bash
     cd frontend
-    npm run dev # or yarn dev
+    npm run dev
     ```
-4.  Open your browser and navigate to `http://localhost:3000` (or whatever port your frontend runs on).
+    Open `http://localhost:3000`.
+2.  **Backend:**
+    There is no application server entrypoint in `backend/` (no `app.py`). The Python files under `backend/src/ai_pipeline/` are library modules with small `__main__` examples. `plant_selection/recommender.py` exits unless `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set.
 
 
 ## 8. Contributing
-We welcome contributions to the AI-Powered Microclimate Carbon Sequestration Planner! Please see our [CONTRIBUTING.md](link-to-contributing-guide) (to be created) for guidelines on how to contribute, report bugs, and suggest features.
+We welcome contributions to the AI-Powered Microclimate Carbon Sequestration Planner. This repository does not yet include a contributing guide.
+
 ## 9. License
-This project is licensed under the [MIT License](LICENSE) - see the [LICENSE](link-to-license-file) file for details.
+This project is licensed under the [MIT License](LICENSE).
+
 ## 10. Contact
 For questions, feedback, or collaborations, please reach out to:
-*   [Members of Enigma]
-*   [aarushmahajan2008@gmail.com]
----
+*   Members of Enigma
+*   [Aarush2099](https://github.com/Aarush2099)
+
