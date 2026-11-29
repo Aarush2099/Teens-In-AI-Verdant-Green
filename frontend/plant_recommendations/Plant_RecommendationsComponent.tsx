@@ -1115,6 +1115,7 @@ export default function PlantRecommendations() {
                 src={plant.image || "/placeholder.svg"}
                 alt={plant.name}
                 fill
+                unoptimized
                 className="object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>

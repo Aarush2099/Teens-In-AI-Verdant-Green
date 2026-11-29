@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -19,6 +20,7 @@ interface FormData {
 }
 
 export default function Component() {
+  const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState<FormData>({
     projectName: "",
@@ -59,8 +61,9 @@ export default function Component() {
   }
 
   const handleSubmit = () => {
-    console.log("Form submitted:", formData)
-    // Handle form submission here
+    // No backend yet: keep the project in this browser session and move on to mapping the site.
+    sessionStorage.setItem("verdant-project", JSON.stringify(formData))
+    router.push("/map")
   }
 
   const isStepValid = () => {
