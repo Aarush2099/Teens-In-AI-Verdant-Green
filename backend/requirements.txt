@@ -10,3 +10,4 @@ python-dotenv
 supabase # for interacting with Supabase from backend
 psycopg2-binary # for PostgreSQL connectivity
 geopandas # if using spatial data
+requests
