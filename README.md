@@ -31,7 +31,7 @@ Local communities, particularly in urban and peri-urban areas, struggle to effec
 
 Our planner provides a suite of features tailored to guide users through the process of effective carbon sequestration:
 
-*   **User Authentication & Profiles:** Secure login and personalized dashboards for users (powered by Clerk).
+*   **Project Creation Form:** Collect project details and keep them in the browser session while the user maps the site.
 *   **Intuitive Project Creation:** Easily define new carbon sequestration projects by specifying location and area.
 *   **Interactive Map Analysis:** Visualize microclimate data (temperature, humidity, rainfall) and soil quality directly on an interactive map for precise site assessment.
 *   **AI-Driven Plant Recommendations:** Receive tailored suggestions for plant species (trees, shrubs, groundcovers) optimized for local microclimate, soil type, and desired carbon sequestration/biodiversity goals.
@@ -65,9 +65,8 @@ Our project leverages a modern and robust set of AI-powered and cloud-native too
 *   **Frontend:**
     *   **React / Next.js:** For building a dynamic and responsive user interface.
     *   **V0.dev:** Utilized for rapid UI prototyping and generating foundational React components.
-    *   **Clerk:** For comprehensive and secure user authentication and management.
 *   **Backend & Database:**
-    *   **Supabase:** Provides a powerful Postgres database, instant APIs, and authentication (integrated with Clerk) for robust backend services.
+    *   **Supabase:** Provides a powerful Postgres database and instant APIs for robust backend services.
     *   **LangChain:** For orchestrating complex AI workflows, integrating diverse data sources (microclimate, soil, plant data) for our AI model, and potentially enabling natural language interactions.
     *   **Custom AI/ML Models:** (Developed in Python) for microclimate analysis, plant suitability, and carbon sequestration projections.
 *   **Deployment & Infrastructure:**
