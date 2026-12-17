@@ -6,6 +6,7 @@ from langchain_community.llms import Ollama
 # from langchain_openai import ChatOpenAI 
 from langchain_core.tools import tool # Standard way to create a LangChain tool
 from typing import List, Dict, Any, Optional
+import asyncio
 
 # Import your PlantRecommender class (assuming it's relative to this file's location)
 # Adjust path if your main.py import structure is different.
@@ -154,7 +155,6 @@ async def main_test_agent():
 
 
 if __name__ == '__main__':
-    import asyncio
     # Ensure your .env is set up and your Supabase 'plant_species' table has data
     # Ensure Ollama is running and has 'llama2' model pulled (if using Ollama)
     # e.g., from terminal: ollama run llama2
